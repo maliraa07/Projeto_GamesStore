@@ -5,7 +5,8 @@ Projeto front-end de e-commerce gamer desenvolvido para estudos e portfólio, co
 ## 🔗 Repositório
 [Projeto_GamesStore](https://github.com/maliraa07/Projeto_GamesStore.git)
 
----
+## 🌐 Demonstração online
+[Acessar projeto publicado](https://maliraa07.github.io/Projeto_GamesStore/)
 
 ## 📌 Visão geral
 
