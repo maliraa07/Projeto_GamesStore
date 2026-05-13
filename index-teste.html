@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GameStore Teste | Nova Direcao Visual</title>
+  <meta name="description" content="Versao experimental da home GameStore com nova direcao visual.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070913;
+      --bg-soft: #0f1426;
+      --card: #131a30;
+      --line: #2a3764;
+      --text: #eef3ff;
+      --muted: #a7b5e6;
+      --primary: #6c5bff;
+      --secondary: #24d2ff;
+      --ok: #37ca96;
+      --danger: #f46c84;
+      --shadow: 0 20px 44px rgba(3, 5, 12, 0.6);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 12% -8%, #4e3cff59 0, transparent 33%),
+        radial-gradient(circle at 88% 2%, #1cc4ff36 0, transparent 30%),
+        var(--bg);
+      line-height: 1.5;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(1180px, 92%);
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(10px);
+      background: rgba(8, 11, 20, 0.8);
+      border-bottom: 1px solid #26325b;
+    }
+
+    .topbar .container {
+      min-height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .logo {
+      font-family: "Orbitron", sans-serif;
+      font-size: 1.35rem;
+    }
+
+    .logo span {
+      color: var(--secondary);
+    }
+
+    .menu {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .menu a {
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 8px 12px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      transition: 0.2s ease;
+    }
+
+    .menu a:hover {
+      border-color: var(--line);
+      color: var(--text);
+      background: #121933;
+    }
+
+    .menu a.active {
+      border-color: var(--line);
+      color: var(--text);
+      background: #121933;
+    }
+
+    .hero {
+      padding: 46px 0 26px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(260px, 360px);
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .hero-main {
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: clamp(22px, 4vw, 42px);
+      background:
+        linear-gradient(120deg, #111735eb, #12182dc2),
+        url("https://images.pexels.com/photos/7915212/pexels-photo-7915212.jpeg?auto=compress&cs=tinysrgb&w=1600") center/cover no-repeat;
+      box-shadow: var(--shadow);
+    }
+
+    .pill {
+      display: inline-block;
+      border: 1px solid #6675b8;
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 0.78rem;
+      margin-bottom: 14px;
+      background: #10173a8f;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4.5vw, 3.5rem);
+      line-height: 1.12;
+      max-width: 16ch;
+      margin-bottom: 12px;
+    }
+
+    .hero-main p {
+      color: #d2dbff;
+      max-width: 54ch;
+      margin-bottom: 20px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      border: 1px solid #455086;
+      border-radius: 11px;
+      background: #1a2344;
+      color: var(--text);
+      padding: 11px 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn.primary {
+      border-color: #7465ff;
+      background: linear-gradient(180deg, #7566ff, #5f4ef1);
+    }
+
+    .hero-side {
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 18px;
+      background: linear-gradient(155deg, #131b36, #10162a);
+      display: grid;
+      gap: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .deal {
+      border: 1px solid #36447b;
+      border-radius: 12px;
+      background: #141d39;
+      padding: 12px;
+    }
+
+    .deal strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .deal small {
+      color: var(--muted);
+    }
+
+    .price {
+      margin-top: 8px;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .price span {
+      margin-left: 7px;
+      color: #9fb0e6;
+      font-size: 0.88rem;
+      text-decoration: line-through;
+    }
+
+    .quick {
+      padding: 20px 0;
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .quick-card {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--card);
+      padding: 14px;
+      transition: 0.22s ease;
+    }
+
+    .quick-card:hover {
+      transform: translateY(-4px);
+      border-color: #4b5a97;
+    }
+
+    .quick-card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 4px;
+    }
+
+    .section {
+      padding: 30px 0 12px;
+    }
+
+    .section-head {
+      margin-bottom: 14px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.4rem, 3vw, 2.1rem);
+      margin-bottom: 3px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+    }
+
+    .bento {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr;
+      grid-template-rows: 190px 190px;
+      gap: 12px;
+    }
+
+    .tile {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      position: relative;
+      box-shadow: var(--shadow);
+      background: linear-gradient(165deg, #171f45, #11172f);
+      padding: 16px;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .tile::after {
+      content: none;
+    }
+
+    .tile::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      background: linear-gradient(130deg, #9d6cff2f, #24d2ff24 50%, transparent);
+      pointer-events: none;
+    }
+
+    .tile.theme-rpg {
+      background: linear-gradient(160deg, #2a1f5a, #19163a);
+    }
+
+    .tile.theme-fps {
+      background: linear-gradient(160deg, #172a5a, #111c3d);
+    }
+
+    .tile.theme-sport {
+      background: linear-gradient(160deg, #123258, #10253f);
+    }
+
+    .tile.theme-race {
+      background: linear-gradient(160deg, #3a1d56, #22153a);
+    }
+
+    .tile.theme-fantasy {
+      background: linear-gradient(160deg, #1a3b54, #122536);
+    }
+
+    .tile-content {
+      position: absolute;
+      z-index: 2;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+    }
+
+    .tile.large {
+      grid-row: span 2;
+    }
+
+    .tile-content p {
+      color: #cfd7ff;
+      font-size: 0.86rem;
+    }
+
+    .tile-icon {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      border: 1px solid #41ce99;
+      background: #122d2a;
+      z-index: 2;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .tile-icon svg {
+      width: 18px;
+      height: 18px;
+      stroke: #67ffc1;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .ticker {
+      margin-top: 24px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #0f152b;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      color: #c5d0f8;
+      font-size: 0.88rem;
+    }
+
+    .ticker span {
+      color: #f4f7ff;
+      font-weight: 700;
+    }
+
+    .footer {
+      margin-top: 34px;
+      border-top: 1px solid var(--line);
+      padding: 16px 0 26px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 24px;
+      margin-bottom: 24px;
+      text-align: left;
+    }
+
+    .footer-grid h4 {
+      margin-bottom: 8px;
+    }
+
+    .footer-grid a {
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .footer a {
+      color: var(--muted);
+      transition: color 0.2s ease;
+    }
+
+    .footer a:hover {
+      color: var(--text);
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .quick-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .bento {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 170px 170px 170px;
+      }
+
+      .tile.large {
+        grid-column: span 2;
+        grid-row: span 1;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .quick-grid,
+      .bento {
+        grid-template-columns: 1fr;
+      }
+
+      .tile.large {
+        grid-column: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <a class="logo" href="index-teste.html">Game<span>Store</span></a>
+      <nav class="menu">
+        <a class="active" href="index-teste.html">Inicio</a>
+        <a href="pages/shop.html">Loja</a>
+        <a href="pages/coming-soon.html">Promoções</a>
+        <a href="pages/carrinho.html">Carrinho</a>
+        <a href="pages/account.html">Minha conta</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <article class="hero-main">
+        <span class="pill">NOVA DIRECAO VISUAL</span>
+        <h1>Uma home mais editorial, premium e com foco em conversao</h1>
+        <p>Esta versao teste mistura vitrine de lancamentos com feed de ofertas e blocos editoriais para deixar a loja com identidade mais forte e menos "template".</p>
+        <div class="actions">
+          <a class="btn primary" href="pages/shop.html">Explorar loja</a>
+          <a class="btn" href="pages/shop-details.html?id=3">Ver produto destaque</a>
+        </div>
+      </article>
+
+      <aside class="hero-side">
+        <h3>Deals em destaque</h3>
+        <article class="deal">
+          <strong>Cyber Legends Ultimate Edition</strong>
+          <small>Termina em <span id="countdown">01:12:42</span></small>
+          <p class="price">R$ 219,90 <span>R$ 299,90</span></p>
+        </article>
+        <article class="deal">
+          <strong>Forza Horizon 6 Premium</strong>
+          <small>Top pre-order da semana</small>
+          <p class="price">R$ 319,90 <span>R$ 399,90</span></p>
+        </article>
+      </aside>
+    </div>
+  </section>
+
+  <section class="quick">
+    <div class="container quick-grid">
+      <article class="quick-card">
+        <h4>Entrega instantanea</h4>
+        <p>Receba a key na conta em poucos segundos.</p>
+      </article>
+      <article class="quick-card">
+        <h4>Curadoria gamer</h4>
+        <p>Destaques diarios por genero e plataforma.</p>
+      </article>
+      <article class="quick-card">
+        <h4>Pagamento seguro</h4>
+        <p>Checkout rapido com validacao antifraude.</p>
+      </article>
+      <article class="quick-card">
+        <h4>Suporte 24/7</h4>
+        <p>Atendimento humano para compra e ativacao.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Destaques editoriais</h2>
+        <p>Uma forma diferente de apresentar jogos com mais peso visual.</p>
+      </div>
+
+      <div class="bento">
+        <article class="tile large theme-rpg">
+          <span class="tile-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 5 3.4 8.4 7 10 3.6-1.6 7-5 7-10V6z"></path><path d="m9.5 12 2 2 3-3"></path></svg>
+          </span>
+          <div class="tile-content">
+            <h3>RPG da semana</h3>
+            <p>Legends of Arkan com 35% OFF e bonus exclusivo.</p>
+          </div>
+        </article>
+        <article class="tile theme-fps">
+          <span class="tile-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2"></path></svg>
+          </span>
+          <div class="tile-content">
+            <h3>FPS competitivo</h3>
+            <p>Meta da temporada</p>
+          </div>
+        </article>
+        <article class="tile theme-sport">
+          <span class="tile-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="m12 8 2 1.5-.7 2.4h-2.6L10 9.5z"></path><path d="m7 11 3 1.5M14 12.5 17 11M8.6 16l2.2-1.6h2.4L15.4 16"></path></svg>
+          </span>
+          <div class="tile-content">
+            <h3>Esporte em alta</h3>
+            <p>Jogos mais vendidos</p>
+          </div>
+        </article>
+        <article class="tile theme-race">
+          <span class="tile-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M3 14h14l2-3h2v5h-2a2 2 0 0 1-4 0H9a2 2 0 0 1-4 0H3z"></path><path d="M6 14 8 9h5l2 5"></path></svg>
+          </span>
+          <div class="tile-content">
+            <h3>Corrida neon</h3>
+            <p>Colecao com desconto</p>
+          </div>
+        </article>
+        <article class="tile theme-fantasy">
+          <span class="tile-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="m12 3 1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z"></path><path d="m18.5 3 .7 1.6 1.6.7-1.6.7-.7 1.6-.7-1.6-1.6-.7 1.6-.7zM4 16l1 2.3L7.3 19 5 20l-1 2.3L3 20l-2.3-1L3 18.3z"></path></svg>
+          </span>
+          <div class="tile-content">
+            <h3>Fantasia e aventura</h3>
+            <p>Tendencia da comunidade</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="ticker">
+        <p><span>Top hoje:</span> Ghost Strike</p>
+        <p><span>Pre-venda:</span> Star Horizon VII</p>
+        <p><span>Com desconto:</span> Champions Football 26</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>GameStore</h4>
+          <p>Seu hub de jogos para PC e console com entrega digital imediata.</p>
+        </div>
+        <div>
+          <h4>Navegação</h4>
+          <a href="index-teste.html">Início</a>
+          <a href="pages/shop.html">Loja</a>
+          <a href="pages/coming-soon.html">Promoções</a>
+          <a href="pages/account.html">Minha conta</a>
+        </div>
+        <div>
+          <h4>Atendimento</h4>
+          <p>Suporte 24/7</p>
+          <p><a href="pages/contact.html">Contato</a></p>
+        </div>
+      </div>
+      <p>GameStore Teste • Conceito visual alternativo para avaliacao de layout</p>
+    </div>
+  </footer>
+
+  <script>
+    const el = document.getElementById("countdown");
+    let t = 4362;
+    setInterval(() => {
+      t = Math.max(0, t - 1);
+      const h = String(Math.floor(t / 3600)).padStart(2, "0");
+      const m = String(Math.floor((t % 3600) / 60)).padStart(2, "0");
+      const s = String(t % 60).padStart(2, "0");
+      el.textContent = `${h}:${m}:${s}`;
+    }, 1000);
+  </script>
+</body>
+</html>

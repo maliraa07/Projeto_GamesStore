@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loja | GameStore</title>
+  <meta name="description" content="Explore o catálogo completo da GameStore com filtros por gênero, preço e plataforma.">
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <div class="announcement">
+    <div class="container announcement-content">
+      <p>Frete gratis para compras acima de R$ 299</p>
+      <p>PIX com 10% OFF</p>
+      <p>Suporte premium 24/7</p>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="container nav">
+      <a href="../index.html" class="logo">Game<span>Store</span></a>
+      <nav class="menu">
+        <a href="../index.html">Início</a>
+        <a class="active" href="shop.html">Loja</a>
+        <a href="coming-soon.html">Promoções</a>
+        <a href="carrinho.html">Carrinho <span id="cart-count-badge">0</span></a>
+        <a href="account.html">Minha conta</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container section">
+    <div class="section-header">
+      <h1>Loja GameStore</h1>
+      <p>Catalogo completo com filtros rapidos, organizacao por preco e destaque para ofertas.</p>
+    </div>
+
+    <section class="shop-layout">
+      <aside class="shop-sidebar reveal-on-scroll">
+        <h3>Categorias</h3>
+        <div class="sidebar-list">
+          <button class="chip active" data-shop-filter="all">Todos os jogos</button>
+          <button class="chip" data-shop-filter="RPG">RPG</button>
+          <button class="chip" data-shop-filter="FPS">FPS</button>
+          <button class="chip" data-shop-filter="Acao">Acao</button>
+          <button class="chip" data-shop-filter="Esporte">Esporte</button>
+          <button class="chip" data-shop-filter="Corrida">Corrida</button>
+        </div>
+
+        <h3>Faixa de preco</h3>
+        <div class="sidebar-prices">
+          <button class="price-filter active" data-max-price="1000">Todos</button>
+          <button class="price-filter" data-max-price="100">Ate R$ 100</button>
+          <button class="price-filter" data-max-price="180">Ate R$ 180</button>
+          <button class="price-filter" data-max-price="250">Ate R$ 250</button>
+        </div>
+
+        <article class="promo-widget">
+          <p class="tag">Oferta progressiva</p>
+          <h3>Desconto progressivo em bundles</h3>
+          <p>Monte 3 ou mais jogos no carrinho e receba desconto extra automaticamente.</p>
+        </article>
+      </aside>
+
+      <div>
+        <div class="catalog-toolbar">
+          <input id="shop-search-input" type="search" placeholder="Busque pelo nome, genero ou plataforma...">
+          <select id="shop-sort-select">
+            <option value="featured">Ordenar: Destaques</option>
+            <option value="price-asc">Preco: menor para maior</option>
+            <option value="price-desc">Preco: maior para menor</option>
+            <option value="name-asc">Nome: A-Z</option>
+          </select>
+        </div>
+        <div class="shop-toolbar-meta">
+          <p id="shop-results-count" class="muted-inline">0 resultados</p>
+          <button id="shop-clear-filters" class="btn btn-small" type="button">Limpar filtros</button>
+        </div>
+        <div class="shop-grid" id="shop-grid"></div>
+        <p id="empty-shop" class="empty-state hidden">Nenhum jogo encontrado com os filtros atuais.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>GameStore</h4>
+          <p>Seu hub de jogos para PC e console com entrega digital imediata.</p>
+        </div>
+        <div>
+          <h4>Navegação</h4>
+          <a href="../index.html">Início</a>
+          <a href="shop.html">Loja</a>
+          <a href="coming-soon.html">Promoções</a>
+          <a href="account.html">Minha conta</a>
+        </div>
+        <div>
+          <h4>Atendimento</h4>
+          <p>Suporte 24/7</p>
+          <p><a href="contact.html">Contato</a></p>
+        </div>
+      </div>
+      <p>&copy; 2026 GameStore. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/script.js"></script>
+</body>
+</html>

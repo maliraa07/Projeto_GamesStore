@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastro | GameStore</title>
+  <meta name="description" content="Crie sua conta na GameStore e desbloqueie histórico, favoritos e ofertas personalizadas.">
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body class="auth-page">
+  <div class="announcement">
+    <div class="container announcement-content">
+      <p>Frete gratis para compras acima de R$ 299</p>
+      <p>PIX com 10% OFF</p>
+      <p>Suporte premium 24/7</p>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="container nav">
+      <a href="../index.html" class="logo">Game<span>Store</span></a>
+      <nav class="menu">
+        <a href="../index.html">Início</a>
+        <a href="shop.html">Loja</a>
+        <a href="coming-soon.html">Promoções</a>
+        <a href="carrinho.html">Carrinho <span id="cart-count-badge">0</span></a>
+        <a href="account.html">Minha conta</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="auth-wrapper auth-grid">
+    <section class="auth-aside reveal-on-scroll">
+      <p class="tag">Crie sua conta</p>
+      <h2>Comece a comprar com vantagens</h2>
+      <p>Cadastre-se para receber alertas de lancamento, descontos relampago e recomendacoes de jogos.</p>
+      <ul>
+        <li>Lista personalizada por plataforma</li>
+        <li>Cupons exclusivos para novos clientes</li>
+        <li>Notificacoes de queda de preco</li>
+      </ul>
+    </section>
+
+    <section class="auth-card reveal-on-scroll">
+      <h1>Criar conta</h1>
+      <p>Cadastre-se para receber novidades e promoções.</p>
+
+      <form id="register-form">
+        <div class="form-group">
+          <label for="register-name">Nome completo</label>
+          <input type="text" id="register-name" required placeholder="Seu nome">
+        </div>
+
+        <div class="form-group">
+          <label for="register-email">E-mail</label>
+          <input type="email" id="register-email" required placeholder="seuemail@exemplo.com">
+        </div>
+
+        <div class="form-group">
+          <label for="register-password">Senha</label>
+          <input type="password" id="register-password" minlength="6" required placeholder="No mínimo 6 caracteres">
+        </div>
+
+        <button type="submit" class="btn btn-primary full">Cadastrar</button>
+      </form>
+
+      <p id="register-message" class="message"></p>
+      <small>Já possui conta? <a href="login.html">Faça login</a></small>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>GameStore</h4>
+          <p>Seu hub de jogos para PC e console com entrega digital imediata.</p>
+        </div>
+        <div>
+          <h4>Navegação</h4>
+          <a href="../index.html">Início</a>
+          <a href="shop.html">Loja</a>
+          <a href="coming-soon.html">Promoções</a>
+          <a href="account.html">Minha conta</a>
+        </div>
+        <div>
+          <h4>Atendimento</h4>
+          <p>Suporte 24/7</p>
+          <p><a href="contact.html">Contato</a></p>
+        </div>
+      </div>
+      <p>&copy; 2026 GameStore. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/script.js"></script>
+</body>
+</html>

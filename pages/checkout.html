@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout | GameStore</title>
+  <meta name="description" content="Finalize sua compra na GameStore com checkout rápido e seguro.">
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <div class="announcement">
+    <div class="container announcement-content">
+      <p>Frete gratis para compras acima de R$ 299</p>
+      <p>PIX com 10% OFF</p>
+      <p>Suporte premium 24/7</p>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="container nav">
+      <a href="../index.html" class="logo">Game<span>Store</span></a>
+      <nav class="menu">
+        <a href="../index.html">Início</a>
+        <a href="shop.html">Loja</a>
+        <a href="coming-soon.html">Promoções</a>
+        <a class="active" href="carrinho.html">Carrinho <span id="cart-count-badge">0</span></a>
+        <a href="account.html">Minha conta</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container section">
+    <div class="section-header">
+      <h1>Checkout</h1>
+      <p>Finalize sua compra em 3 passos rápidos.</p>
+    </div>
+
+    <div class="checkout-steps" id="checkout-steps">
+      <article data-step="1" class="active"><strong>1</strong><span>Dados</span></article>
+      <article data-step="2"><strong>2</strong><span>Pagamento</span></article>
+      <article data-step="3"><strong>3</strong><span>Confirmação</span></article>
+    </div>
+
+    <section id="step-1" class="checkout-panel reveal-on-scroll">
+      <h3>Dados de entrega</h3>
+      <form id="checkout-form" class="checkout-form-grid">
+        <div class="form-group">
+          <label for="checkout-name">Nome completo</label>
+          <input id="checkout-name" required placeholder="Seu nome">
+        </div>
+        <div class="form-group">
+          <label for="checkout-email">E-mail</label>
+          <input id="checkout-email" type="email" required placeholder="voce@email.com">
+        </div>
+        <div class="form-group">
+          <label for="checkout-cpf">CPF</label>
+          <input id="checkout-cpf" required placeholder="000.000.000-00">
+        </div>
+        <div class="form-group">
+          <label for="checkout-phone">Telefone</label>
+          <input id="checkout-phone" required placeholder="(11) 99999-9999">
+        </div>
+        <button class="btn btn-primary" type="submit">Ir para pagamento</button>
+      </form>
+    </section>
+
+    <section id="step-2" class="checkout-panel hidden reveal-on-scroll">
+      <h3>Pagamento</h3>
+      <div class="checkout-summary">
+        <p>Subtotal: <strong id="checkout-subtotal">R$ 0,00</strong></p>
+        <p>Desconto: <strong id="checkout-discount">R$ 0,00</strong></p>
+        <p>Total: <strong id="checkout-total">R$ 0,00</strong></p>
+      </div>
+      <form id="payment-form" class="checkout-form-grid">
+        <div class="form-group">
+          <label for="card-name">Nome no cartão</label>
+          <input id="card-name" required placeholder="Nome no cartão">
+        </div>
+        <div class="form-group">
+          <label for="card-number">Número do cartão</label>
+          <input id="card-number" required placeholder="0000 0000 0000 0000">
+        </div>
+        <div class="form-group">
+          <label for="card-expiry">Validade</label>
+          <input id="card-expiry" required placeholder="MM/AA">
+        </div>
+        <div class="form-group">
+          <label for="card-cvv">CVV</label>
+          <input id="card-cvv" required placeholder="123">
+        </div>
+        <div class="checkout-inline-actions">
+          <button type="button" id="back-to-data" class="btn">Voltar</button>
+          <button type="submit" class="btn btn-primary">Pagar agora</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="step-3" class="checkout-panel hidden reveal-on-scroll">
+      <h3>Pedido confirmado</h3>
+      <p>Seu pedido foi processado com sucesso. Código de confirmação:</p>
+      <p class="confirmation-code" id="confirmation-code">GS-00000000</p>
+      <button id="finish-order" class="btn btn-primary">Ir para minha conta</button>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>GameStore</h4>
+          <p>Seu hub de jogos para PC e console com entrega digital imediata.</p>
+        </div>
+        <div>
+          <h4>Navegação</h4>
+          <a href="../index.html">Início</a>
+          <a href="shop.html">Loja</a>
+          <a href="coming-soon.html">Promoções</a>
+          <a href="account.html">Minha conta</a>
+        </div>
+        <div>
+          <h4>Atendimento</h4>
+          <p>Suporte 24/7</p>
+          <p><a href="contact.html">Contato</a></p>
+        </div>
+      </div>
+      <p>&copy; 2026 GameStore. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/script.js"></script>
+</body>
+</html>

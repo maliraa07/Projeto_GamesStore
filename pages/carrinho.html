@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carrinho | GameStore</title>
+  <meta name="description" content="Revise seu carrinho, aplique cupom e avance para o checkout da GameStore.">
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <div class="announcement">
+    <div class="container announcement-content">
+      <p>Frete gratis para compras acima de R$ 299</p>
+      <p>PIX com 10% OFF</p>
+      <p>Suporte premium 24/7</p>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="container nav">
+      <a href="../index.html" class="logo">Game<span>Store</span></a>
+      <nav class="menu">
+        <a href="../index.html">Início</a>
+        <a href="shop.html">Loja</a>
+        <a href="coming-soon.html">Promoções</a>
+        <a class="active" href="carrinho.html">Carrinho <span id="cart-count-badge">0</span></a>
+        <a href="account.html">Minha conta</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container section cart-layout">
+    <section class="reveal-on-scroll">
+      <div class="section-header">
+        <h1>Seu carrinho</h1>
+        <p>Revise os itens, aplique cupom e finalize sua compra.</p>
+      </div>
+
+      <div id="cart-items" class="cart-list"></div>
+    </section>
+
+    <aside class="cart-summary-panel reveal-on-scroll">
+      <h3>Resumo do pedido</h3>
+      <div class="summary-row"><span>Subtotal</span><strong id="subtotal-value">R$ 0,00</strong></div>
+      <div class="summary-row"><span>Desconto</span><strong id="discount-value">R$ 0,00</strong></div>
+      <div class="summary-row total"><span>Total</span><strong id="cart-total">R$ 0,00</strong></div>
+
+      <label for="coupon-input">Cupom</label>
+      <div class="coupon-row">
+        <input type="text" id="coupon-input" placeholder="Ex: GAME10">
+        <button id="apply-coupon" class="btn">Aplicar</button>
+      </div>
+      <p id="coupon-message" class="message"></p>
+
+      <div class="cart-actions">
+        <button id="clear-cart" class="btn full">Limpar carrinho</button>
+        <button id="checkout" class="btn btn-primary full">Ir para checkout</button>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>GameStore</h4>
+          <p>Seu hub de jogos para PC e console com entrega digital imediata.</p>
+        </div>
+        <div>
+          <h4>Navegação</h4>
+          <a href="../index.html">Início</a>
+          <a href="shop.html">Loja</a>
+          <a href="coming-soon.html">Promoções</a>
+          <a href="account.html">Minha conta</a>
+        </div>
+        <div>
+          <h4>Atendimento</h4>
+          <p>Suporte 24/7</p>
+          <p><a href="contact.html">Contato</a></p>
+        </div>
+      </div>
+      <p>&copy; 2026 GameStore. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/script.js"></script>
+</body>
+</html>

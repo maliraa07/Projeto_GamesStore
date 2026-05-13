@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minha Conta | GameStore</title>
+  <meta name="description" content="Acompanhe pedidos e favoritos na sua conta GameStore.">
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <div class="announcement">
+    <div class="container announcement-content">
+      <p>Frete gratis para compras acima de R$ 299</p>
+      <p>PIX com 10% OFF</p>
+      <p>Suporte premium 24/7</p>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="container nav">
+      <a href="../index.html" class="logo">Game<span>Store</span></a>
+      <nav class="menu">
+        <a href="../index.html">Início</a>
+        <a href="shop.html">Loja</a>
+        <a href="coming-soon.html">Promoções</a>
+        <a href="carrinho.html">Carrinho <span id="cart-count-badge">0</span></a>
+        <a class="active" href="account.html">Minha conta</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container section account-layout">
+    <section class="account-profile reveal-on-scroll">
+      <p class="tag">Perfil</p>
+      <h1 id="account-name">Jogador</h1>
+      <p id="account-email">Visitante</p>
+      <a href="shop.html" class="btn btn-primary">Continuar comprando</a>
+    </section>
+
+    <section class="account-panel reveal-on-scroll">
+      <div class="section-header">
+        <h2>Pedidos recentes</h2>
+      </div>
+      <div id="orders-list" class="account-list"></div>
+    </section>
+
+    <section class="account-panel reveal-on-scroll">
+      <div class="section-header">
+        <h2>Favoritos</h2>
+      </div>
+      <div id="favorites-list" class="account-list"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>GameStore</h4>
+          <p>Seu hub de jogos para PC e console com entrega digital imediata.</p>
+        </div>
+        <div>
+          <h4>Navegação</h4>
+          <a href="../index.html">Início</a>
+          <a href="shop.html">Loja</a>
+          <a href="coming-soon.html">Promoções</a>
+          <a href="account.html">Minha conta</a>
+        </div>
+        <div>
+          <h4>Atendimento</h4>
+          <p>Suporte 24/7</p>
+          <p><a href="contact.html">Contato</a></p>
+        </div>
+      </div>
+      <p>&copy; 2026 GameStore. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/script.js"></script>
+</body>
+</html>
