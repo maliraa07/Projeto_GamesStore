@@ -8,3 +8,5 @@ O uso, modificação e compartilhamento são permitidos apenas para aprendizado 
 **Maria Fernanda Silva Lira**  
 Analista de TI | Desenvolvedora Full Stack em formação  
 
+### 🔗 Repositório
+[Projeto_GamesStore](https://github.com/maliraa07/Projeto_GamesStore.git)
