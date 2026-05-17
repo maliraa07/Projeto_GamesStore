@@ -1,155 +1,100 @@
-# 🎮 GameStore
+<div align="center">
 
-Projeto front-end de e-commerce gamer desenvolvido para estudos e portfólio, com foco em experiência visual, navegação rápida e fluxo completo de compra (catálogo → carrinho → checkout → conta).
+# GameStore
 
-## 🔗 Repositório
-[Projeto_GamesStore](https://github.com/maliraa07/Projeto_GamesStore.git)
+### E-commerce gamer para PC e console — estudo de UX, catalogo e checkout
 
-## 🌐 Demonstração online
-[Acessar projeto publicado](https://maliraa07.github.io/Projeto_GamesStore/)
+[![Demo ao vivo](https://img.shields.io/badge/Demo_ao_vivo-Abrir_GameStore-e11d48?style=for-the-badge&logo=githubpages&logoColor=white)](https://maliraa07.github.io/Projeto_GamesStore/)
+[![Repositorio](https://img.shields.io/badge/GitHub-Projeto__GamesStore-181717?style=for-the-badge&logo=github)](https://github.com/maliraa07/Projeto_GamesStore)
 
-## 📌 Visão geral
+[![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)](https://developer.mozilla.org/docs/Web/HTML)
+[![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)](https://developer.mozilla.org/docs/Web/CSS)
+[![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)](https://developer.mozilla.org/docs/Web/JavaScript)
+[![GitHub Pages](https://img.shields.io/badge/Pages-Publicado-success?style=flat-square&logo=githubpages)](https://maliraa07.github.io/Projeto_GamesStore/)
 
-A GameStore simula uma loja digital de jogos para PC e console, com:
+**[Acesse agora: maliraa07.github.io/Projeto_GamesStore](https://maliraa07.github.io/Projeto_GamesStore/)**
 
-- catálogo filtrável;
-- sistema de favoritos;
-- carrinho persistente em `localStorage`;
-- aplicação de cupom;
-- fluxo de checkout por etapas;
-- área de conta com histórico;
-- página de promoções com foco em marketing e conversão.
+*Simulacao de loja digital com fluxo completo: catalogo, carrinho, checkout e conta.*
 
-Toda a aplicação é construída com HTML, CSS e JavaScript puro, sem framework.
+</div>
 
 ---
 
-## ✨ Principais funcionalidades
+## O que e?
 
-### 1) Catálogo e loja
-- Busca por nome, gênero e plataforma.
-- Ordenação por preço e nome.
-- Filtros de categoria e faixa de preço.
-- Botão de limpar filtros.
-- Contador de resultados exibido em tempo real.
+A **GameStore** simula um e-commerce de jogos com foco em **experiencia visual**, navegacao rapida e jornada de compra — tudo em **HTML, CSS e JavaScript puro**, sem framework.
 
-### 2) Produtos
-- Página de detalhes por ID (`shop-details.html?id=...`).
-- Seção de produtos relacionados.
-- Adição ao carrinho diretamente dos cards.
-
-### 3) Carrinho e checkout
-- Itens persistidos com `localStorage`.
-- Cálculo automático de subtotal, desconto e total.
-- Cupons disponíveis: `GAME10` e `ULTRA20`.
-- Checkout em 3 passos (dados, pagamento e confirmação).
-
-### 4) Conta do usuário
-- Login e cadastro local (simulação para estudo).
-- Histórico de pedidos.
-- Lista de favoritos.
-
-### 5) Promoções (marketing)
-- Página com contagem regressiva.
-- Filtro por faixa de desconto (`10%+`, `20%+`, `30%+`).
-- Gatilhos de urgência (ex.: últimas horas, estoque restante).
-- Prova social (volume de vendas por oferta).
-
-### 6) UX e interface
-- Tema escuro fixo.
-- Transições de navegação leves.
-- Scroll reveal em componentes.
-- Layout responsivo para desktop, tablet e mobile.
+| | |
+|:---:|:---:|
+| Loja | Busca, filtros, ordenacao e detalhes do produto |
+| Favoritos | Lista salva no navegador |
+| Checkout | 3 etapas com cupons GAME10 e ULTRA20 |
+| Conta | Login/cadastro local e historico de pedidos |
+| Promocoes | Contagem regressiva e gatilhos de urgencia |
+| Responsivo | Desktop, tablet e mobile |
 
 ---
 
-## 🧱 Tecnologias utilizadas
+## Destaques
 
-- **HTML5**
-- **CSS3** (layout responsivo, animações, gradientes e componentes visuais)
-- **JavaScript (Vanilla)** para lógica de interface e estado local
-- **localStorage** para persistência de carrinho, usuário, favoritos e pedidos
-
----
-
-## 📁 Estrutura de pastas
-
-```text
-Projeto_GamesStore/
-├─ index.html
-├─ index-teste.html
-├─ README.md
-├─ assets/
-│  ├─ css/
-│  │  └─ styles.css
-│  ├─ js/
-│  │  └─ script.js
-│  └─ icons/
-│     └─ favicon.svg
-└─ pages/
-   ├─ 404.html
-   ├─ account.html
-   ├─ cadastro.html
-   ├─ carrinho.html
-   ├─ checkout.html
-   ├─ coming-soon.html
-   ├─ contact.html
-   ├─ login.html
-   ├─ shop-details.html
-   └─ shop.html
-```
+- Carrinho e pedidos persistidos em localStorage
+- Tema escuro, scroll reveal e transicoes leves
+- Ideal para portfolio e estudos de front-end
 
 ---
 
-## 🚀 Como executar localmente
+## Stack
 
-Como é um projeto estático, você pode abrir o `index.html` direto no navegador.
+| Camada | Tecnologias |
+|--------|-------------|
+| Interface | HTML5, CSS3, JavaScript (vanilla) |
+| Estado | localStorage |
+| Deploy | GitHub Pages |
 
-Para uma experiência melhor, rode com servidor local:
+---
+
+## Rodar localmente
 
 ```bash
+git clone https://github.com/maliraa07/Projeto_GamesStore.git
+cd Projeto_GamesStore
 python -m http.server 5500
 ```
 
-Depois acesse:
-
-[http://localhost:5500](http://localhost:5500)
+Acesse http://localhost:5500
 
 ---
 
-## 🧭 Navegação principal
+## Outros projetos
 
-- Início
-- Loja
-- Promoções
-- Carrinho
-- Minha conta
-
-O link de contato fica disponível no footer em todas as páginas.
+| Projeto | Descricao | Demo |
+|---------|-----------|------|
+| **Horizon** | App de controle de gastos (React, TypeScript, Vite, Zustand) | [Abrir demo](https://maliraa07.github.io/Projeto_Horizon/) |
+| **Estudie** | Timer de foco estilo Pomodoro (HTML, CSS, JavaScript) | [Abrir demo](https://maliraa07.github.io/Projeto_Estudie/) |
+| **Portfolio** | Site profissional com tema claro/escuro | [Abrir site](https://maliraa07.github.io/MeuPortifolio_/) |
 
 ---
 
-## 📈 Melhorias futuras (roadmap)
+## Deploy (GitHub Pages)
 
-- Integração com backend real para autenticação e pedidos.
-- API de produtos e estoque real.
-- Integração com gateway de pagamento.
-- Painel administrativo para gestão de catálogo.
-- Testes automatizados (unitários e e2e).
-- Otimização avançada de SEO e performance.
+| Configuracao | Valor |
+|--------------|--------|
+| URL publica | [maliraa07.github.io/Projeto_GamesStore](https://maliraa07.github.io/Projeto_GamesStore/) |
+| Site estatico | index.html na raiz |
 
 ---
 
-## 📄 Licença
+## Desenvolvedora
 
-Este projeto foi desenvolvido por **Maria Fernanda Silva Lira** para fins educacionais, estudos e composição de portfólio profissional.
+**Maria Fernanda Silva Lira** — Analista de TI | Desenvolvedora Full Stack em formacao
 
-O uso, modificação e compartilhamento são permitidos para aprendizado e referência, mantendo os devidos créditos à autora.
+- GitHub: [@maliraa07](https://github.com/maliraa07)
+- LinkedIn: [mariafernandalira0702](https://www.linkedin.com/in/mariafernandalira0702)
 
 ---
 
-## 👩‍💻 Desenvolvedora
+<div align="center">
 
-**Maria Fernanda Silva Lira**  
-Analista de TI | Desenvolvedora Full Stack em formação
+[Star no GitHub](https://github.com/maliraa07/Projeto_GamesStore) · [Abrir demo](https://maliraa07.github.io/Projeto_GamesStore/)
 
+</div>
